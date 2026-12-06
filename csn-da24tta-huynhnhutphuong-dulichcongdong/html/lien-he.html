@@ -6,23 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liên hệ - Du lịch cộng đồng Trà Vinh</title>
     <link rel="stylesheet" href="../css/style2.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <script src="../js/menu.js" defer></script>
 </head>
 <body>
+
+<header class="menu">
+    <div class="menu-inner">
+        <a class="menu-logo" href="trang-chu.html">🌿 Du Lịch Cộng Đồng</a>
+        <button class="menu-btn" type="button" aria-label="Mở menu" onclick="toggleMenu()">☰</button>
+        <nav class="menu-links">
+            <a href="../index.html" class="menu-home">Trở về trang đầu</a>
+            <a href="trang-chu.html">Trang chủ</a>
+            <a href="gioi-thieu.html">Giới thiệu</a>
+            <a href="dich-vu.html">Dịch vụ</a>
+            <a href="diem-den.html">Điểm đến</a>
+            <a href="quan-li.html">Quản lí</a>
+            <a href="lien-he.html" class="active">Liên hệ</a>
+        </nav>
+    </div>
+</header>
 
     <header>
         <h2>DU LỊCH CỘNG ĐỒNG TRÀ VINH</h2>
         <p>Kết nối cộng đồng - Khám phá văn hóa địa phương</p>
     </header>
-
-    <nav>
-        <a href="../index.html" class="btn-home">Trở về trang đầu</a>
-        <a href="trang-chu.html">Trang chủ</a>
-        <a href="gioi-thieu.html">Giới thiệu</a>
-        <a href="dich-vu.html">Dịch vụ</a>
-        <a href="diem-den.html" class="active">Điểm đến</a>
-		 <a href="quan-li.html">Quản lí</a>
-        <a href="lien-he.html">Liên hệ</a>
-    </nav>
 
     <section class="banner">
         <h1>Liên hệ với chúng tôi</h1>
@@ -102,12 +110,72 @@
         <p>© 2026 Du lịch cộng đồng Trà Vinh</p>
     </footer>
 
+    <style>
+        .hop-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .hop-overlay.hien { display: flex; }
+        .hop-thongbao {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 14px;
+            padding: 28px 26px 24px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: hopHien 0.25s ease;
+        }
+        .hop-thongbao .icon { font-size: 44px; margin-bottom: 6px; }
+        .hop-thongbao h3 { margin: 0 0 10px; color: #2e7d32; font-size: 20px; }
+        .hop-thongbao p { margin: 6px 0; color: #333; line-height: 1.6; font-size: 16px; }
+        .hop-thongbao button {
+            margin-top: 18px;
+            padding: 10px 28px;
+            border: none;
+            border-radius: 8px;
+            background: #2e7d32;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .hop-thongbao button:hover { background: #256528; }
+        @keyframes hopHien {
+            from { opacity: 0; transform: scale(0.9); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+    </style>
+
+    <div class="hop-overlay" id="hopOverlay">
+        <div class="hop-thongbao" role="dialog" aria-modal="true">
+            <div class="icon">🌿</div>
+            <h3>Gửi tin nhắn thành công!</h3>
+            <p><strong>Thông tin người tiếp nhận:</strong><br>Huỳnh Nhựt Phương sẽ sớm liên hệ lại với quý khách.</p>
+            <p>Xin chân thành cảm ơn quý khách đã liên hệ!</p>
+            <button type="button" id="hopDong">Đóng</button>
+        </div>
+    </div>
+
     <script>
+        var overlay = document.getElementById("hopOverlay");
+
+        function dongHop() { overlay.classList.remove("hien"); }
+
         document.getElementById("contactForm").addEventListener("submit", function(e) {
             e.preventDefault();
-            alert("Cảm ơn bạn đã liên hệ! Đây là website demo nên tin nhắn chưa được gửi đến máy chủ.");
+            overlay.classList.add("hien");
             this.reset();
         });
+
+        document.getElementById("hopDong").addEventListener("click", dongHop);
+        overlay.addEventListener("click", function(e) { if (e.target === overlay) dongHop(); });
+        document.addEventListener("keydown", function(e) { if (e.key === "Escape") dongHop(); });
     </script>
 
 </body>

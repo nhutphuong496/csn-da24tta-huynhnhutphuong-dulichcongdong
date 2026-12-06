@@ -6,22 +6,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Điểm đến du lịch cộng đồng Trà Vinh</title>
     <link rel="stylesheet" href="../css/style4.css">
+    <link rel="stylesheet" href="../css/menu.css">
+    <script src="../js/menu.js" defer></script>
 </head>
 <body>
 
 <!-- HEADER -->
-<header class="header">
-    <div class="logo">🌿 Du Lịch Cộng Đồng</div>
-
-    <nav>
-        <a href="../index.html" class="btn-home">Trở về trang đầu</a>
-        <a href="trang-chu.html">Trang chủ</a>
-        <a href="gioi-thieu.html">Giới thiệu</a>
-        <a href="dich-vu.html">Dịch vụ</a>
-        <a href="diem-den.html" class="active">Điểm đến</a>
-		 <a href="quan-li.html">Quản lí</a>
-        <a href="lien-he.html">Liên hệ</a>
-    </nav>
+<header class="menu">
+    <div class="menu-inner">
+        <a class="menu-logo" href="trang-chu.html">🌿 Du Lịch Cộng Đồng</a>
+        <button class="menu-btn" type="button" aria-label="Mở menu" onclick="toggleMenu()">☰</button>
+        <nav class="menu-links">
+            <a href="../index.html" class="menu-home">Trở về trang đầu</a>
+            <a href="trang-chu.html">Trang chủ</a>
+            <a href="gioi-thieu.html">Giới thiệu</a>
+            <a href="dich-vu.html">Dịch vụ</a>
+            <a href="diem-den.html" class="active">Điểm đến</a>
+            <a href="quan-li.html">Quản lí</a>
+            <a href="lien-he.html">Liên hệ</a>
+        </nav>
+    </div>
 </header>
 
 <!-- BANNER -->

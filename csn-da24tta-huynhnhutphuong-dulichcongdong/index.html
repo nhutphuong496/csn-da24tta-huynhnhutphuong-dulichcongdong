@@ -8,32 +8,27 @@
     <title>Du lịch cộng đồng Trà Vinh</title>
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <script src="js/menu.js" defer></script>
 </head>
 
 <body>
 
     <!-- HEADER -->
-    <header class="header">
-        <div class="container header-content">
-
-            <div class="logo">
-                <span>🌿</span>
-                <h2>Khám phá vẻ đẹp Trà Vinh</h2>
-            </div>
-
-            <nav class="navbar" id="navbar">
-                <a href="html/trang-chu.html" class="active">Trang chủ</a>
-                <a href="html/gioi-thieu.html">Giới thiệu</a>
-                <a href="html/dich-vu.html">Dịch vụ</a>
-				 <a href="html/diem-den.html" >Điểm đến</a>
-				  <a href="html/quan-li.html">Quản lí</a>
-                <a href="html/lien-he.html">Liên hệ</a>
-            </nav>
-
-            <button class="menu-btn" onclick="toggleMenu()">☰</button>
-
-        </div>
-    </header>
+    <header class="menu">
+    <div class="menu-inner">
+        <a class="menu-logo" href="html/trang-chu.html">🌿 Du Lịch Cộng Đồng</a>
+        <button class="menu-btn" type="button" aria-label="Mở menu" onclick="toggleMenu()">☰</button>
+        <nav class="menu-links">
+            <a href="html/trang-chu.html" class="active">Trang chủ</a>
+            <a href="html/gioi-thieu.html">Giới thiệu</a>
+            <a href="html/dich-vu.html">Dịch vụ</a>
+            <a href="html/diem-den.html">Điểm đến</a>
+            <a href="html/quan-li.html">Quản lí</a>
+            <a href="html/lien-he.html">Liên hệ</a>
+        </nav>
+    </div>
+</header>
 
 
     <!-- HERO -->

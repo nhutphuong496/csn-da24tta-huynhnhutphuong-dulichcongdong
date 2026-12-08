@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/lightbox.css">
     <script src="js/menu.js" defer></script>
 </head>
 
@@ -20,12 +21,13 @@
         <a class="menu-logo" href="html/trang-chu.html">🌿 Du Lịch Cộng Đồng</a>
         <button class="menu-btn" type="button" aria-label="Mở menu" onclick="toggleMenu()">☰</button>
         <nav class="menu-links">
-            <a href="html/trang-chu.html" class="active">Trang chủ</a>
+            <a href="index.html" class="menu-home active" aria-current="page" title="Bạn đang ở trang đầu" aria-label="Trang đầu (bạn đang ở đây)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span class="menu-label">Trang đầu</span></a>
+            <a href="html/trang-chu.html">Trang chủ</a>
             <a href="html/gioi-thieu.html">Giới thiệu</a>
             <a href="html/dich-vu.html">Dịch vụ</a>
             <a href="html/diem-den.html">Điểm đến</a>
-            <a href="html/quan-li.html">Quản lí</a>
             <a href="html/lien-he.html">Liên hệ</a>
+            <a href="html/quan-li.html" class="menu-user" title="Quản lí" aria-label="Quản lí"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.5 20c.6-4 3.7-6.2 7.5-6.2s6.9 2.2 7.5 6.2"/></svg><span class="menu-label">Quản lí</span></a>
         </nav>
     </div>
 </header>
@@ -297,7 +299,7 @@
 
     <!-- JAVASCRIPT -->
     <script src="js/script.js"></script>
+    <script src="js/lightbox.js"></script>
 
 </body>
 </html>
-```

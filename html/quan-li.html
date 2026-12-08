@@ -14,13 +14,13 @@
         <a class="menu-logo" href="trang-chu.html">🌿 Du Lịch Cộng Đồng</a>
         <button class="menu-btn" type="button" aria-label="Mở menu" onclick="toggleMenu()">☰</button>
         <nav class="menu-links">
-            <a href="../index.html" class="menu-home">Trở về trang đầu</a>
+            <a href="../index.html" class="menu-home" title="Trang đầu" aria-label="Trang đầu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h4.5v-5.5h4v5.5h4.5V10"/></svg><span class="menu-label">Trang đầu</span></a>
             <a href="trang-chu.html">Trang chủ</a>
             <a href="gioi-thieu.html">Giới thiệu</a>
             <a href="dich-vu.html">Dịch vụ</a>
             <a href="diem-den.html">Điểm đến</a>
-            <a href="quan-li.html" class="active">Quản lí</a>
             <a href="lien-he.html">Liên hệ</a>
+            <a href="quan-li.html" class="menu-user active" title="Quản lí" aria-label="Quản lí"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.5 20c.6-4 3.7-6.2 7.5-6.2s6.9 2.2 7.5 6.2"/></svg><span class="menu-label">Quản lí</span></a>
         </nav>
     </div>
 </header>
@@ -29,37 +29,66 @@
   <div class="eyebrow">Dành cho hộ dân làm du lịch</div>
   <h1>Quản lý dịch vụ du lịch<br>ngay tại nhà bạn</h1>
   <p>Đăng homestay, ẩm thực, tour trải nghiệm và theo dõi khách đặt chỗ ở một nơi duy nhất, dễ dùng trên điện thoại.</p>
-
 </div>
 
+<nav class="jump" aria-label="Đi nhanh tới mục">
+  <a href="#tong-quan">Tổng quan</a>
+  <a href="#sap-toi">Lịch sắp tới</a>
+  <a href="#dich-vu">Dịch vụ</a>
+  <a href="#dat-cho">Khách đặt chỗ</a>
+  <a href="#doanh-thu">Doanh thu</a>
+</nav>
+
 <main>
+  <!-- TỔNG QUAN -->
   <section id="tong-quan">
     <div class="eyebrow">Tổng quan</div>
     <h2>Hoạt động của hộ gia đình</h2>
-    <p class="sub">Số liệu cập nhật theo dịch vụ và lượt đặt chỗ bạn nhập.</p>
+    <p class="sub">Số liệu cập nhật tự động theo dịch vụ và lượt đặt chỗ bạn nhập.</p>
     <div class="stats" id="stats"></div>
   </section>
 
+  <!-- LỊCH SẮP TỚI -->
+  <section id="sap-toi">
+    <div class="eyebrow">Chuẩn bị đón khách</div>
+    <h2>Lịch sắp tới (14 ngày)</h2>
+    <p class="sub">Các lượt đặt chưa hủy, sắp diễn ra – để bạn kịp chuẩn bị phòng, bữa ăn, xuồng.</p>
+    <div class="upc" id="upc"></div>
+  </section>
+
+  <!-- DỊCH VỤ -->
   <section id="dich-vu">
     <div class="sec-head">
-      <div><div class="eyebrow">Dịch vụ của tôi</div><h2>Danh sách dịch vụ</h2><p class="sub" style="margin:0">Thêm, sửa, tạm ngừng hoặc xóa dịch vụ bất cứ lúc nào.</p></div>
+      <div><div class="eyebrow">Dịch vụ của tôi</div><h2>Danh sách dịch vụ</h2><p class="sub" style="margin:0">Thêm, sửa, tạm ngừng hoặc xóa dịch vụ bất cứ lúc nào. Bấm vào ảnh để xem chi tiết.</p></div>
       <button class="btn sm" id="add">+ Thêm dịch vụ</button>
     </div>
     <div class="tools" style="margin-top:20px">
       <input id="q" placeholder="🔍 Tìm dịch vụ theo tên hoặc địa điểm..." aria-label="Tìm dịch vụ">
-      <select id="f" aria-label="Lọc loại"><option value="">Tất cả loại</option><option>Lưu trú</option><option>Ẩm thực</option><option>Tour</option><option>Trải nghiệm</option></select>
+      <select id="f" class="auto" aria-label="Lọc loại"><option value="">Tất cả loại</option><option>Lưu trú</option><option>Ẩm thực</option><option>Tour</option><option>Trải nghiệm</option></select>
+      <select id="fs" class="auto" aria-label="Lọc trạng thái"><option value="">Mọi trạng thái</option><option value="on">Đang mở</option><option value="off">Tạm ngừng</option></select>
+      <select id="so" class="auto" aria-label="Sắp xếp"><option value="new">Mới nhất</option><option value="name">Tên A → Z</option><option value="pasc">Giá tăng dần</option><option value="pdesc">Giá giảm dần</option><option value="rev">Doanh thu cao</option></select>
     </div>
     <div class="grid" id="list"></div>
   </section>
 
+  <!-- ĐẶT CHỖ -->
   <section id="dat-cho">
     <div class="sec-head">
-      <div><div class="eyebrow">Khách đặt chỗ</div><h2>Lượt đặt gần đây</h2><p class="sub" style="margin:0">Xác nhận hoặc hủy từng lượt đặt.</p></div>
-      <button class="btn sm" id="addb">+ Ghi nhận lượt đặt</button>
+      <div><div class="eyebrow">Khách đặt chỗ</div><h2>Lượt đặt chỗ</h2><p class="sub" style="margin:0">Xác nhận, chỉnh sửa hoặc hủy từng lượt đặt. Ghi chú số điện thoại để liên hệ khách.</p></div>
+      <div class="btn-row">
+        <button class="btn sm out" id="csv">⬇ Xuất Excel (CSV)</button>
+        <button class="btn sm" id="addb">+ Ghi nhận lượt đặt</button>
+      </div>
     </div>
-    <div class="panel" style="margin-top:20px"><table><thead><tr><th>Khách</th><th>Dịch vụ</th><th>Ngày</th><th>Số khách</th><th>Thành tiền</th><th>Trạng thái</th><th></th></tr></thead><tbody id="bk"></tbody></table></div>
+    <div class="tools" style="margin-top:20px">
+      <input id="bq" placeholder="🔍 Tìm theo tên khách, số điện thoại, dịch vụ..." aria-label="Tìm lượt đặt">
+      <select id="bf" class="auto" aria-label="Lọc trạng thái đặt"><option value="">Mọi trạng thái</option><option>Chờ xác nhận</option><option>Đã xác nhận</option><option>Đã hủy</option></select>
+    </div>
+    <div class="panel"><table><thead><tr><th>Khách</th><th>Dịch vụ</th><th>Ngày</th><th>Số khách</th><th>Thành tiền</th><th>Trạng thái</th><th></th></tr></thead><tbody id="bk"></tbody></table></div>
+    <p class="hint" id="bkn"></p>
   </section>
 
+  <!-- DOANH THU -->
   <section id="doanh-thu">
     <div class="sec-head"><div><div class="eyebrow">Doanh thu</div><h2>So sánh doanh thu các tháng</h2><p class="sub" style="margin:0">Tính theo các lượt đặt đã xác nhận, 6 tháng gần nhất.</p></div>
     <select id="mo" style="width:auto" aria-label="Chọn tháng"></select></div>
@@ -67,27 +96,48 @@
     <div class="panel"><div class="chart" id="ch"></div></div>
     <div class="panel" style="margin-top:20px"><table style="min-width:480px"><thead><tr><th>Tháng</th><th>Lượt đặt</th><th>Doanh thu</th><th>So với tháng trước</th></tr></thead><tbody id="rt"></tbody></table></div>
   </section>
+
 </main>
 <footer id="lien-he">© 2026 Du Lịch Cộng Đồng – Trà Vinh · Hỗ trợ hộ dân phát triển du lịch bền vững</footer>
 
+<!-- FORM DỊCH VỤ -->
 <dialog id="dv"><form method="dialog" id="fv">
   <h3 id="dvt">Thêm dịch vụ</h3>
-  <label>Tên dịch vụ</label><input id="n" required>
-  <div class="two"><div><label>Loại</label><select id="t"><option>Lưu trú</option><option>Ẩm thực</option><option>Tour</option><option>Trải nghiệm</option></select></div>
-  <div><label>Giá (VNĐ)</label><input id="p" type="number" min="0" step="1000" required></div></div>
-  <label>Địa điểm</label><input id="l" required placeholder="Ví dụ: Ao Bà Om, Trà Vinh">
-  <label>Mô tả</label><textarea id="d" rows="3"></textarea>
+  <label for="n">Tên dịch vụ</label><input id="n" required maxlength="80">
+  <div class="two"><div><label for="t">Loại</label><select id="t"><option>Lưu trú</option><option>Ẩm thực</option><option>Tour</option><option>Trải nghiệm</option></select></div>
+  <div><label for="p">Giá (VNĐ)</label><input id="p" type="number" min="0" step="1000" required></div></div>
+  <div class="two"><div><label for="cap">Sức chứa (khách)</label><input id="cap" type="number" min="1" value="4" required></div>
+  <div><label for="ph">SĐT liên hệ</label><input id="ph" type="tel" inputmode="tel" pattern="[0-9 .+]{8,15}" title="Nhập 8–15 chữ số" placeholder="0385 394 724"></div></div>
+  <label for="l">Địa điểm</label><input id="l" required placeholder="Ví dụ: Ao Bà Om, Trà Vinh">
+  <label for="im">Ảnh minh họa</label><select id="im"></select>
+  <label for="d">Mô tả</label><textarea id="d" rows="3"></textarea>
   <div class="end"><button type="button" class="btn ghost" data-close>Hủy</button><button class="btn sm">Lưu dịch vụ</button></div>
 </form></dialog>
 
+<!-- FORM ĐẶT CHỖ -->
 <dialog id="db"><form method="dialog" id="fb">
-  <h3>Ghi nhận lượt đặt</h3>
-  <label>Tên khách</label><input id="bn" required>
-  <label>Dịch vụ</label><select id="bs" required></select>
-  <div class="two"><div><label>Ngày</label><input id="bd" type="date" required></div><div><label>Số khách</label><input id="bg" type="number" min="1" value="2" required></div></div>
+  <h3 id="dbt">Ghi nhận lượt đặt</h3>
+  <div class="two"><div><label for="bn">Tên khách</label><input id="bn" required maxlength="60"></div>
+  <div><label for="bp">SĐT khách</label><input id="bp" type="tel" inputmode="tel" pattern="[0-9 .+]{8,15}" title="Nhập 8–15 chữ số"></div></div>
+  <label for="bs">Dịch vụ</label><select id="bs" required></select>
+  <div class="two"><div><label for="bd">Ngày</label><input id="bd" type="date" required></div><div><label for="bg">Số khách</label><input id="bg" type="number" min="1" value="2" required></div></div>
+  <p class="hint" id="bsum"></p>
+  <label for="bnote">Ghi chú</label><textarea id="bnote" rows="2" placeholder="Ví dụ: ăn chay, cần thêm giường phụ..."></textarea>
   <div class="end"><button type="button" class="btn ghost" data-close>Hủy</button><button class="btn sm">Lưu lượt đặt</button></div>
 </form></dialog>
 
+<!-- CHI TIẾT DỊCH VỤ -->
+<dialog id="dd" class="wide"><div id="ddc"></div>
+  <div class="end"><button type="button" class="btn ghost" data-close>Đóng</button><button type="button" class="btn sm" id="dde">Sửa dịch vụ</button></div>
+</dialog>
+
+<!-- XÁC NHẬN -->
+<dialog id="dc"><form method="dialog">
+  <h3 id="dct">Xác nhận</h3><p id="dcm" style="margin:0"></p>
+  <div class="end"><button value="no" class="btn ghost">Không</button><button value="yes" class="btn sm" id="dcy" style="background:#c0392b">Đồng ý</button></div>
+</form></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="../js/js2.js"></script>
 </body>
 </html>

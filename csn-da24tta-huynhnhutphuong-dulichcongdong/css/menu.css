@@ -104,19 +104,63 @@ html body {
     transform: scaleX(1);
 }
 
-/* "Trở về trang đầu": link nhỏ, tách riêng bằng đường kẻ mảnh */
+/* icon nhà (về trang đầu) và icon người dùng (quản lí) */
+.menu nav.menu-links a.menu-home,
+.menu nav.menu-links a.menu-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu nav.menu-links a svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .menu nav.menu-links a.menu-home {
     margin-right: 12px;
     padding-right: 20px;
     border-right: 1px solid rgba(255, 255, 255, 0.3);
-    font-size: 16px;
 }
 
-.menu nav.menu-links a.menu-home::before {
-    content: "← ";
+.menu nav.menu-links a.menu-user {
+    margin-left: 12px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.menu nav.menu-links a.menu-user::after {
+    left: 20px;
 }
 
 .menu nav.menu-links a.menu-home::after {
+    display: none;
+}
+
+/* đang đứng ở trang đầu: icon nhà sáng lên + gạch chân vàng + nền nhà đặc */
+.menu nav.menu-links a.menu-home.active {
+    color: #fff;
+}
+
+.menu nav.menu-links a.menu-home.active svg {
+    fill: rgba(242, 193, 78, 0.35);
+    stroke: #fff;
+}
+
+.menu nav.menu-links a.menu-home.active::after {
+    display: block;
+    right: 20px;
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+/* chữ chỉ hiện khi menu xổ dọc trên điện thoại */
+.menu nav.menu-links .menu-label {
     display: none;
 }
 
@@ -174,11 +218,24 @@ html body {
         color: #f2c14e;
     }
 
-    .menu nav.menu-links a.menu-home {
-        margin-right: 0;
-        padding-right: 6px;
+    .menu nav.menu-links a.menu-home,
+    .menu nav.menu-links a.menu-user {
+        margin: 0;
+        padding: 16px 6px;
+        border-left: none;
         border-right: none;
+    }
+
+    .menu nav.menu-links a.menu-home {
         border-top: none;
-        font-size: 18px;
+        order: -1;
+    }
+
+    .menu nav.menu-links a.menu-home.active::after {
+        display: none;
+    }
+
+    .menu nav.menu-links .menu-label {
+        display: inline;
     }
 }

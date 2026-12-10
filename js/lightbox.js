@@ -40,7 +40,7 @@
         d.tag = loai ? loai.textContent.trim() : laDiemDen ? 'Điểm đến' : laDichVu ? 'Dịch vụ' : 'Trà Vinh';
         d.href = img.dataset.href || (link ? link.getAttribute('href') : '') ||
                  (laDiemDen ? DEN.diemden : laDichVu ? DEN.dichvu : DEN.gioithieu);
-        d.label = img.dataset.label || (laDiemDen ? 'Xem các điểm đến' : laDichVu ? 'Xem dịch vụ' : 'Tìm hiểu thêm');
+        d.label = img.dataset.label || (laDiemDen ? 'Xem các điểm đến' : laDichVu ? (/chi-tiet-dich-vu/.test(d.href) ? 'Xem chi tiết' : 'Xem dịch vụ') : 'Tìm hiểu thêm');
         return d;
     }
 

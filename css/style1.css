@@ -207,3 +207,17 @@ footer h3 {
         max-width: 350px;
     }
 }
+
+
+/* Liên kết xem chi tiết trong thẻ dịch vụ */
+.service-card .card-link {
+    display: inline-block;
+    margin: 0 0 20px;
+    color: #155e45;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.service-card .card-link:hover {
+    text-decoration: underline;
+}
